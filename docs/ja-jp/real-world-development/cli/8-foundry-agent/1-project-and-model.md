@@ -91,7 +91,7 @@ Azure で Backer Concierge をホストし、Copilot CLI の支援を受けな�
 1. Copilot CLI に戻り、次を入力します。
 
     ```text
-    Install the project dependencies, seed the database, then run the existing db:export script. Show me the command output and summarize the shape and grounding limits of db/catalog.json.
+    プロジェクトの依存関係をインストールし、データベースに初期データを投入してから、既存の db:export スクリプトを実行してください。コマンド出力を表示し、db/catalog.json の構造と、根拠として利用できる情報の範囲を要約してください。
     ```
 
     Copilot は、次と同等のコマンドを実行するはずです。
@@ -113,7 +113,7 @@ Copilot が Azure リソースを作成したり、エージェントのコー�
 1. 次のプロンプトを入力します。
 
     ```text
-    /plan Use the Microsoft Foundry Skill to plan a Backer Concierge hosted agent for this existing Tailspin Toys repository. Use a public Foundry project, Python 3.13, Microsoft Agent Framework, the Responses API, the Basic sample, and code deployment. Keep the agent in agent/backer-concierge and keep one azure.yaml at the repository root. Ground every answer in db/catalog.json, preserve conversation context, and add focused tests. Include project setup, model selection, local testing, deployment, remote invocation, estimated cost-bearing resources and cleanup.
+    /plan Microsoft Foundry スキルを使い、この既存の Tailspin Toys リポジトリ向けに Backer Concierge ホステッド エージェントの計画を立ててください。パブリックな Foundry プロジェクト、Python 3.13、Microsoft Agent Framework、Responses API、Basic サンプル、コード デプロイを使います。エージェントは agent/backer-concierge に配置し、リポジトリ ルートの azure.yaml は 1 つだけにしてください。db/catalog.json を根拠としてすべての回答を生成し、会話のコンテキストを保持して、対象を絞ったテストを追加してください。プロジェクトのセットアップ、モデルの選択、ローカル テスト、デプロイ、リモート呼び出し、コストが発生するリソースの見積もり、クリーンアップを計画に含めてください。
     ```
 
 2. 提案された計画を確認します。Copilot が `microsoft-foundry` スキルを使う予定であり、ホスト型エージェントを既存の Astro アプリケーションから分離していることを確認します。懸念事項や予想外の内容があれば、進める前に修正を依頼してください。
@@ -126,7 +126,7 @@ Copilot が Azure リソースを作成したり、エージェントのコー�
 1. Copilot にプロジェクトの作成を依頼します。リソースの作成を承認する前に、選択したサブスクリプション、リージョン、クォータ、推定コストを確認します。
 
     ```text
-    Use the Microsoft Foundry Skill to create a public Foundry project for this project. Use the resource group rg-tailspin-toys and project name tailspin-toys.
+    Microsoft Foundry スキルを使って、このプロジェクト用のパブリックな Foundry プロジェクトを作成してください。リソース グループには rg-tailspin-toys、プロジェクト名には tailspin-toys を使ってください。
     ```
 
     ![パブリックな Foundry プロジェクトを作成する](../../../../_images/cli-8-create-foundry-project.png)
@@ -134,7 +134,7 @@ Copilot が Azure リソースを作成したり、エージェントのコー�
 2. プロジェクトの準備ができたら、Copilot にモデルの提案を依頼します。
 
     ```text
-    Use the Microsoft Foundry Skill to recommend two or three current chat models available in the tailspin-toys project for the Backer Concierge acceptance criteria in the issue titled "Add a Backer Concierge assistant for catalog questions". Prioritize low latency, instruction following, grounding fidelity, available quota, and models that aren't approaching retirement. There is no complex math or multi-step planning. Explain the tradeoffs and wait for me to choose a model from the recommended options.
+    Microsoft Foundry スキルを使い、「Add a Backer Concierge assistant for catalog questions」というタイトルの Issue にある Backer Concierge の受け入れ条件に対応する、tailspin-toys プロジェクトで現在利用可能なチャット モデルを 2 つまたは 3 つ推薦してください。低レイテンシ、指示への追従性、グラウンディングの忠実度、利用可能なクォータ、提供終了が近づいていないことを優先してください。複雑な計算や複数ステップの計画は必要ありません。トレードオフを説明し、推薦した候補から私がモデルを選ぶまで待ってください。
     ```
 
     Copilot から、推奨された選択肢の中からモデルを選ぶよう求められる場合があります。
@@ -146,7 +146,7 @@ Copilot が Azure リソースを作成したり、エージェントのコー�
 3. 推奨された選択肢からモデルを選び、Copilot に選択したモデルのデプロイを依頼します。デプロイを承認する前に、容量とコストを確認します。
 
     ```text
-    Deploy the model we selected to the tailspin-toys Foundry project and use the model name as the deployment name. Choose an SKU with available quota, ask me to confirm the capacity before deployment. After deployment, show me the deployment status.
+    選択したモデルを tailspin-toys Foundry プロジェクトにデプロイし、モデル名をデプロイ名として使ってください。クォータが利用可能な SKU を選び、デプロイ前に容量を私に確認してください。デプロイ後、デプロイの状態を表示してください。
     ```
 
     ![選択したモデルをデプロイする](../../../../_images/cli-8-deploy-foundry-model.png)
@@ -195,7 +195,7 @@ Copilot が Azure リソースを作成したり、エージェントのコー�
 4. Copilot CLI に戻り、次を入力します。
 
     ```text
-    Use the Microsoft Foundry Skill to test my deployed model directly in the tailspin-toys project without creating an agent. Ground it with content from @db/catalog.json and ask: "I love puzzle games about tracking down bugs. What should I back, and how much funding has it raised?" Show me the response and useful metadata like tokens used and response time (only if you can obtain it). Do not change files or create resources.
+    Microsoft Foundry スキルを使い、エージェントを作成せずに、tailspin-toys プロジェクトでデプロイ済みのモデルを直接テストしてください。@db/catalog.json の内容を根拠として、「バグを追跡するパズルゲームが好きです。どのゲームを支援したらよいですか。また、資金をいくら集めていますか」と尋ねてください。応答と、取得できる場合に限り、使用トークン数や応答時間などの有用なメタデータを表示してください。ファイルを変更したり、リソースを作成したりしないでください。
     ```
 
     ![カタログに実在するゲームを勧め、資金調達データがないことを伝える Foundry モデルの回答](../../../../_images/cli-8-foundry-agent-response.png)

@@ -68,7 +68,7 @@ lastUpdated: 2026-07-09
 3. その見出しの下にある最後の箇条書きとして、次の内容を追加します。
 
    ```plaintext
-   All new TypeScript should contain TSDocs comments for documentation purposes.
+   新しい TypeScript コードには、ドキュメント用の TSDoc コメントを必ず含めてください。
    ```
 
 ファイルは自動的に保存され、使用できる状態になります。
@@ -83,7 +83,7 @@ lastUpdated: 2026-07-09
 1. 指示ファイルを使用し、新しく追加した要件に合わせてコードを更新するよう Copilot に依頼します。
 
    ```plaintext
-   We just updated our instructions and code guidance. Can you please update the code you generated to match that guidance?
+   指示とコードのガイダンスを更新しました。このガイダンスに合わせて、生成したコードを更新してください。
    ```
 
 2. 右上の **Changes** を選択してコードの変更を開きます。

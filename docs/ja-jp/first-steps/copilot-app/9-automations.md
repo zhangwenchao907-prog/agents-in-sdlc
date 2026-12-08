@@ -25,7 +25,7 @@ lastUpdated: 2026-09-28
 3. 次のプロンプトを入力します。
 
    ```plaintext
-   Review the latest GitHub issues created and still open in the last week, and provide a summary table ranked by severity and priority.
+   先週作成され、現在もオープンになっている最新の GitHub Issue を確認し、重大度と優先度の高い順に並べた要約表を作成してください。
    ```
 
 4. セッションモードを **Autopilot** に設定します。

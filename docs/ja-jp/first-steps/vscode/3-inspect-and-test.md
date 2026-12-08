@@ -27,7 +27,7 @@ VS Code は、Copilot Chat の入力欄の右下に、現在のコンテキス�
 リポジトリを初期化したり、何かをコミットしたりする前に、統合ブラウザーとスモークテスト用のプロンプトを使います。
 
 ```plaintext
-Run a browser-level smoke test for the quiz. Check keyboard navigation, score updates, correct and incorrect feedback, and the results screen. Fix any failures, then report what passed.
+クイズのブラウザーレベルのスモークテストを実行してください。キーボード操作、スコアの更新、正解と不正解のフィードバック、結果画面を確認してください。失敗があれば修正し、成功した内容を報告してください。
 ```
 
 1. スモークテストを実行し、統合ブラウザーを確認します。

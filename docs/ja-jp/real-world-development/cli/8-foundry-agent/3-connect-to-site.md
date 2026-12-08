@@ -38,9 +38,9 @@ Tailspin Toys は、すべて事前レンダリングされています。ブラ
 1. Copilot CLI で、次を入力します。
 
     ```text
-    Use the Azure skills to add an Azure Functions v4 Node.js and TypeScript project in api with one POST /api/concierge endpoint that invokes my deployed Backer Concierge hosted agent. This Function will run locally only; don't add it to azure.yaml or create Azure deployment infrastructure. Use DefaultAzureCredential with my local Azure sign-in. Keep the HTTP trigger thin, isolate the Foundry client in a unit-testable module, validate and limit request bodies, set explicit timeouts, and return sanitized errors. Store the Foundry project endpoint and agent name in local server-side settings that are excluded from version control. Never return credentials or access tokens to the browser. The Astro site is `output: 'static'` with no dev proxy, so also add a local-only Vite dev-server proxy for /api to the Function's port in astro.config.mjs, so relative /api/concierge requests reach it during `astro dev`.
+    Azure スキルを使い、デプロイ済みの Backer Concierge ホステッド エージェントを呼び出す POST /api/concierge エンドポイントを 1 つ備えた、Node.js と TypeScript の Azure Functions v4 プロジェクトを api に追加してください。この Function はローカルでのみ実行します。azure.yaml には追加せず、Azure のデプロイ インフラストラクチャも作成しないでください。ローカルの Azure サインインで DefaultAzureCredential を使ってください。HTTP トリガーは薄く保ち、Foundry クライアントをユニット テスト可能なモジュールに分離し、リクエスト本文を検証してサイズを制限し、明示的なタイムアウトを設定して、サニタイズしたエラーを返してください。Foundry プロジェクトのエンドポイントとエージェント名は、バージョン管理の対象外となるローカルのサーバー側設定に保存してください。資格情報やアクセス トークンをブラウザーに返さないでください。Astro サイトは `output: 'static'` で開発プロキシがないため、astro.config.mjs で /api を Function のポートに転送するローカル専用の Vite 開発サーバー プロキシも追加してください。これにより、astro dev 中に相対パス /api/concierge のリクエストが Function に届きます。
 
-    For conversation state, generate a high-entropy handle on the server, map it to the Foundry conversation server-side with an expiration, and never expose a raw Foundry conversation or thread identifier. Reject malformed, expired, and unknown handles. Add focused unit tests.
+    会話状態を管理するため、サーバーで十分なエントロピーを持つハンドルを生成し、有効期限を設定して Foundry の会話にサーバー側で対応付けてください。生の Foundry 会話 ID やスレッド ID を公開しないでください。不正な形式、期限切れ、不明なハンドルを拒否し、対象を絞ったユニット テストを追加してください。
     ```
 
     ![Azure Functions ローカル プロキシのセットアップ](../../../../_images/cli-8-azure-functions-proxy.png)
@@ -49,7 +49,7 @@ Tailspin Toys は、すべて事前レンダリングされています。ブラ
 3. Copilot CLI に戻り、ローカル プロキシをテストするよう Copilot に依頼します。
 
     ```text
-    Send a request to the local /api/concierge endpoint asking "Which games are under $30?" and show me the sanitized JSON response. Confirm that the request reaches the deployed Backer Concierge through DefaultAzureCredential.
+    「30 ドル未満のゲームはどれですか」と尋ねるリクエストをローカルの /api/concierge エンドポイントに送信し、サニタイズされた JSON 応答を表示してください。DefaultAzureCredential を通じてデプロイ済みの Backer Concierge にリクエストが届くことを確認してください。
     ```
 
 4. 回答を確認します。カタログには価格が含まれないことを説明している必要があります。Foundry のトークン、資格情報、プロジェクトのエンドポイント、Foundry の会話識別子そのもの、スタック トレースが含まれていてはいけません。
@@ -63,14 +63,14 @@ Tailspin Toys は、すべて事前レンダリングされています。ブラ
 1. Copilot にサイトとの統合を依頼します。
 
     ```text
-    Add an accessible Backer Concierge chat widget as an Astro component and render it site-wide from Layout.astro. It should POST to /api/concierge and thread the conversation using the returned opaque conversation handle, follow the dark theme in style.instructions.md, support Escape to close, and include data-testid attributes.
+    Astro コンポーネントとしてアクセシブルな Backer Concierge チャット ウィジェットを追加し、Layout.astro からサイト全体に表示してください。/api/concierge に POST し、返された不透明な会話ハンドルを使って会話を継続し、style.instructions.md のダーク テーマに従い、Escape キーで閉じられるようにし、data-testid 属性を含めてください。
     ```
 
 2. ローカルの Function は実行したままにして、別のターミナルで Copilot が提示したコマンドを使い、Astro サイトを起動します。
 3. Copilot CLI に戻ります。[演習 4][playwright-lesson]で追加した Playwright MCP サーバーは、すでに利用できます。Copilot にウィジェットのテストを依頼します。
 
     ```text
-    Use the Playwright MCP server to test the Backer Concierge widget end to end in the running Tailspin Toys site. Verify its core chat flow, conversation continuity, accessibility, error handling, grounding boundaries, and secure use of the local proxy. Report the results and include evidence for any failures.
+    Playwright MCP サーバーを使って、実行中の Tailspin Toys サイトで Backer Concierge ウィジェットのエンドツーエンド テストを行ってください。基本的なチャットの流れ、会話の継続性、アクセシビリティ、エラー処理、グラウンディングの境界、ローカル プロキシの安全な使用を検証してください。結果を報告し、失敗があれば証拠を含めてください。
     ```
 
     ![Tailspin Toys サイト内の Backer Concierge ウィジェットのスクリーンショット](../../../../_images/cli-8-backer-concierge-widget.png)
@@ -91,6 +91,6 @@ CLI ワークショップを締めくくるために、[振り返りと次のス
 
 [overview]: ../
 [previous-lesson]: ../2-build-and-deploy/
-[review]: ../../9-review/
-[playwright-lesson]: ../../4-mcp/
+[review]: ../../10-review/
+[playwright-lesson]: ../../6-mcp-playwright/
 [cleanup]: ../#リソースをクリーンアップする

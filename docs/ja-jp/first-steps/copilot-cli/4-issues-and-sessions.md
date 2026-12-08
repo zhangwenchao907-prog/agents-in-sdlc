@@ -20,7 +20,7 @@ lastUpdated: 2026-09-28
 次のプロンプトを送信します。
 
 ```plaintext
-Review the space quiz and create three focused GitHub issues with clear titles, user-focused descriptions, and acceptance criteria. Do not implement them yet.
+Space Quiz を確認し、範囲を絞った GitHub Issue を 3 つ作成してください。それぞれに分かりやすいタイトル、ユーザーを中心にした説明、受け入れ基準を含めてください。まだ実装しないでください。
 ```
 
 ## このセッションで最初の Issue に取り組む
